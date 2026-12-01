@@ -3,10 +3,28 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Kepala cebong (mata = lubang evenOdd, tetap terbaca di themed icon monokrom) -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M40,30 L48,30 L48,62 L56,62 L44,78 L32,62 L40,62 Z" />
+        android:fillColor="#FF7CFFB2"
+        android:fillType="evenOdd"
+        android:pathData="M22,52 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0 Z M40,46 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z" />
+
+    <!-- Ekor bergelombang -->
     <path
-        android:fillColor="#FF00E5FF"
-        android:pathData="M68,78 L76,78 L76,46 L84,46 L72,30 L60,46 L68,46 Z" />
+        android:fillColor="#00000000"
+        android:strokeColor="#FF7CFFB2"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M48,55 C52,68 58,68 62,57 C65,48 69,54 75,54" />
+
+    <!-- Ujung ekor menjadi kepala panah (kecepatan) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF00E5FF"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M73,44 L83,54 L73,64" />
 </vector>
