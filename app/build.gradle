@@ -1,0 +1,66 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Versi bisa diubah saat build:
+//   gradle assembleRelease -PversionName=1.2.0 -PversionCode=5
+//   atau lewat env VERSION_NAME / VERSION_CODE (dipakai GitHub Actions)
+def vName = (project.findProperty('versionName') ?: System.getenv('VERSION_NAME') ?: '1.0.0').toString()
+def vCode = (project.findProperty('versionCode') ?: System.getenv('VERSION_CODE') ?: '1').toString().toInteger()
+
+def ksPath = System.getenv('KEYSTORE_FILE')
+def useReleaseKey = ksPath && new File(ksPath).exists()
+
+android {
+    namespace 'com.ciater.netmeter'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.ciater.netmeter'
+        minSdk 33
+        targetSdk 33
+        versionCode vCode
+        versionName vName
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            if (useReleaseKey) {
+                storeFile new File(ksPath)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig useReleaseKey ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = "CebongNetmeter-${variant.versionName}.apk"
+        }
+    }
+}
+// Sengaja tanpa dependency apa pun (tanpa AndroidX/Kotlin/Compose) agar RAM & ukuran APK minimal.
